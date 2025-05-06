@@ -3,9 +3,12 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import * as Sentry from '@sentry/ember';
 import { LinkTo } from '@ember/routing';
-import Select from 'pixeditor/components/field/select.hbs';
-import NewFramework from 'pixeditor/components/popin/new-framework.hbs';
-import AccordionList from 'ember-a11y-accordion/addon/components/accordion-list';
+import PixSelect from '@1024pix/pix-ui/components/pix-select';
+import NewFramework from '../pop-in/new-framework';
+import { on } from '@ember/modifier';
+import { hash } from '@ember/helper';
+import PixAccordions from '@1024pix/pix-ui/components/pix-accordions';
+import Component from '@glimmer/component';
 
 export default class Navigation extends Component {
   addFrameworkLabel = 'Créer un nouveau référentiel';
@@ -17,63 +20,58 @@ export default class Navigation extends Component {
   @service router;
   @service store;
 
-  @tracked _selectedFramework;
   @tracked newFramework;
   @tracked displayNewFrameworkPopIn;
 
-    get areas() {
-      return this.currentData.getAreas();
-    }
+  get areas() {
+    return this.currentData.getAreas();
+  }
 
-    get frameworks() {
-      return this.currentData.getFrameworks() || [];
-    }
+  get frameworks() {
+    return this.currentData.getFrameworks() || [];
+  }
 
-    get framework() {
-      return this.currentData.getFramework();
-    }
+  get framework() {
+    return this.currentData.getFramework();
+  }
 
-    get selectedFramework() {
-      if (this._selectedFramework) {
-        return this._selectedFramework;
+  get selectedFramework() {
+    return this.frameworkList.find((item) => {
+      if (this.framework) {
+        return item.label === this.currentData.getFramework().name;
       }
-      return this.frameworkList.find((item) => {
-        if (this.currentData.getFramework()) {
-          return item.label === this.currentData.getFramework().name;
-        }
+    });
+  }
+
+  get frameworkList() {
+    const frameworkList = this.frameworks.map((framework) => ({
+      label: framework.name,
+      value: framework,
+    }));
+    if (this.access.isAdmin()) {
+      frameworkList.push({
+        label: this.addFrameworkLabel,
+        value: 'create',
       });
     }
+    return frameworkList;
+  }
 
-    get frameworkList() {
-      const frameworkList = this.frameworks.map((framework) => ({
-        label: framework.name,
-        data: framework,
-      }));
-      if (this.access.isAdmin()) {
-        frameworkList.push({
-          label: this.addFrameworkLabel,
-          data: 'create',
-        });
-      }
-      return frameworkList;
-    }
+  get mayCreateCompetence() {
+    return this.access.isAdmin() && !this.currentData.isPixFramework;
+  }
 
-    get mayCreateCompetence() {
-      return this.access.isAdmin() && !this.currentData.isPixFramework;
-    }
-
-    get mayCreateArea() {
-      return this.access.isAdmin() && !this.currentData.isPixFramework;
-    }
+  get mayCreateArea() {
+    return this.access.isAdmin() && !this.currentData.isPixFramework;
+  }
 
   @action
     setFramework(item) {
-      if (item.data === 'create') {
+      if (item.value === 'create') {
         this._openNewFrameworkPopIn();
         return;
       }
-      this.currentData.setFramework(item.data);
-      this._selectedFramework = item;
+      this.currentData.setFramework(item);
     }
 
   @action
@@ -94,10 +92,7 @@ export default class Navigation extends Component {
         const router = this.router;
         this.loader.start();
         await this.newFramework.save();
-        this.setFramework({
-          label: this.newFramework.name,
-          data: this.newFramework,
-        });
+        this.setFramework(this.newFramework);
         this.notify.message('Référentiel créé');
         this.displayNewFrameworkPopIn = false;
         router.transitionTo('authenticated');
@@ -111,17 +106,23 @@ export default class Navigation extends Component {
     }
 
   <template>
-    {{#if @displayFrameworkList}}
-      <Select id="select-framework" @value={{this.selectedFramework}} @options={{this.frameworkList}} @setValue={{this.setFramework}} @edition={{true}} @ariaLabel="Sélectionner un référentiel"/>
-    {{/if}}
-    <AccordionList as |accordion|>
+    <div class="pix-accordeon-wrapper">
+      {{#if @displayFrameworkList}}
+        <PixSelect
+          @id="select-framework"
+          @options={{this.frameworkList}}
+          @value={{this.selectedFramework.label}}
+          @onChange={{this.setFramework}}
+          @multiple={{false}}
+          @ariaLabel="Sélectionner un référentiel"
+        />
+      {{/if}}
       {{#each this.areas as |area|}}
-        <accordion.item as |accordionItem|>
-          <accordionItem.header data-test-area-item @class="title">
-            <i class="dropdown icon"></i>
+        <PixAccordions>
+          <:title>
             <span>{{area.name}}</span>
-          </accordionItem.header>
-          <accordionItem.panel>
+          </:title>
+          <:content>
             <div class="content">
               {{#each area.sortedCompetences as |competence|}}
                 <LinkTo
@@ -143,17 +144,26 @@ export default class Navigation extends Component {
                   class="item"
                   {{on "click" @close}}
                 >
-                  <i class="plus square icon"></i>Ajouter une compétence
+                  <i class="plus square icon"></i><span class="add-competence">Ajouter une compétence</span>
                 </LinkTo>
               {{/if}}
             </div>
-          </accordionItem.panel>
-        </accordion.item>
+          </:content>
+        </PixAccordions>
       {{/each}}
-      {{#if this.mayCreateArea}}
-        <LinkTo data-test-add-area @route="authenticated.area-management.new" @model={{this.framework.id}} class="item" {{on "click" @close}}><i class="plus square icon"></i>Ajouter un domaine</LinkTo>
-      {{/if}}
-    </AccordionList>
+    </div>
+    {{#if this.mayCreateArea}}
+      <LinkTo
+        data-test-add-area
+        @route="authenticated.area-management.new"
+        @model={{this.framework.id}}
+        class="item"
+        {{on "click" @close}}
+      >
+        <i class="plus square icon"></i>
+        Ajouter un domaine
+      </LinkTo>
+    {{/if}}
     <NewFramework
       @framework={{this.newFramework}}
       @close={{this.closeNewFrameworkPopIn}}

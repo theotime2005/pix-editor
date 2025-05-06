@@ -2,6 +2,21 @@
 
 // stylelint-disable color-no-hex, color-named
 .main-sidebar {
+
+  .pix-accordeon-wrapper {
+    margin: 4px;
+  }
+
+  .pix-accordions__title {
+    background-color: #3498DA;
+    color: white;
+  }
+
+  .pix-accordions__content {
+    background-color: #3498DA;
+  }
+
+
   &.ui.sidebar {
     z-index: 99;
     transition: transform 0.5s, visibility 0.5s;
@@ -126,6 +141,10 @@
         &:hover, &.active, &.active:hover {
           background: rgba(0, 0, 0, 0.08) !important;
         }
+
+        .add-competence {
+          color: black;
+        }
       }
     }
   }
@@ -151,7 +170,6 @@
   .menu .item {
     align-items: initial;
     padding: 10px;
-    color: #fff;
   }
 
   .menu .item i.icon {
