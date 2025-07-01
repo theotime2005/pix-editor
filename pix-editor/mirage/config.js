@@ -20,6 +20,8 @@ function routes() {
 
   this.namespace = 'api';
 
+  this.get('/admin/schemas', ({ adminSchemas }) => adminSchemas.all());
+
   this.get('/users/me', ({ users }) => users.first());
   this.get('/config', ({ configs }) => configs.first());
 
