@@ -2,7 +2,7 @@
   <div class={{concat "ui page dimmer inverted" (if this.loading " active" "")}}>
     <div class="ui text loader">{{this.loadingMessage}}</div>
   </div>
-  <Sidebar::Main @openLogout={{this.openLogout}} @open={{this.menuOpen}} @close={{this.closeMenu}}/>
+  <Sidebar::Main @openLogout={{this.openLogout}} @openMenu={{this.menuOpen}} @closeMenu={{this.closeMenu}}/>
   <div class="pusher">
     <div class="ui vertical inverted icon menu main-menu {{if this.config.lite "lite" ""}}">
       {{!-- template-lint-disable --}}
