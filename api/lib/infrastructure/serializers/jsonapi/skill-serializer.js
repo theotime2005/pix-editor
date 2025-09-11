@@ -12,6 +12,7 @@ const serializer = new Serializer('skill', {
     'challenges',
     'challengesProduction',
     'localizedChallengesProduction',
+    'localeChallenges',
     'createdAt',
     'description',
     'descriptionStatus',
@@ -26,6 +27,7 @@ const serializer = new Serializer('skill', {
   ],
   typeForAttribute(attribute) {
     if (['tutoSolution', 'tutoMore'].includes(attribute)) return 'tutorials';
+    if (attribute === 'localeChallenges') return 'skill-locale-challenges';
   },
   transform({
     id,
@@ -50,6 +52,11 @@ const serializer = new Serializer('skill', {
       challenges: challengeIds?.map((id) => ({ id })),
       challengesProduction: {},
       localizedChallengesProduction: {},
+      localeChallenges: ['fr', 'fr-fr', 'en', 'es', 'nl'].map((locale) => ({
+        id: `${id}-challenges-${locale}`,
+        locale,
+        localizedChallengesProduction: { locale },
+      })),
       tutoSolution: tutorialAirtableIds?.map((id) => ({ id })),
       tutoMore: learningMoreTutorialAirtableIds?.map((id) => ({ id })),
       tube: tubeAirtableId && { id: tubeAirtableId },
@@ -75,6 +82,23 @@ const serializer = new Serializer('skill', {
         return `/api/skills/${skill.pixId}/localized-challenges-production`;
       },
     },
+  },
+  localeChallenges: {
+    ref: 'id',
+    included: true,
+    attributes: [
+      'locale',
+      'localizedChallengesProduction',
+    ],
+    localizedChallengesProduction: {
+      ref: 'id',
+      ignoreRelationshipData: true,
+      relationshipLinks: {
+        related(skill, { locale }) {
+          return `/api/skills/${skill.pixId}/localized-challenges-production?locale=${locale}`;
+        },
+      },
+    }
   },
   tutoSolution: {
     ref: 'id',

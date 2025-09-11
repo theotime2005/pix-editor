@@ -513,20 +513,20 @@ describe('Application | Route | Skills', () => {
               id: 'recSkill1',
               attributes: {
                 'pix-id': 'skill1',
-                'clue': 'Un indice',
+                clue: 'Un indice',
                 'clue-en': 'A clue',
                 'clue-status': 'Validé',
                 'created-at': '2025-01-06T13:50:47.437Z',
-                'description': 'premier acquis',
+                description: 'premier acquis',
                 'description-status': 'Validé',
-                'i18n': 'France',
-                'level': 4,
-                'name': '@skill4',
-                'status': 'actif',
-                'version': 1,
+                i18n: 'France',
+                level: 4,
+                name: '@skill4',
+                status: 'actif',
+                version: 1,
               },
               relationships: {
-                'challenges': {
+                challenges: {
                   data: [
                     {
                       id: 'challenge1',
@@ -538,7 +538,7 @@ describe('Application | Route | Skills', () => {
                     },
                   ],
                 },
-                'tube': {
+                tube: {
                   data: {
                     id: 'recTube1',
                     type: 'tubes',
@@ -574,6 +574,30 @@ describe('Application | Route | Skills', () => {
                     related: '/api/skills/skill1/localized-challenges-production',
                   },
                 },
+                'locale-challenges': {
+                  data: [
+                    {
+                      id: 'skill1-challenges-fr',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill1-challenges-fr-fr',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill1-challenges-en',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill1-challenges-es',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill1-challenges-nl',
+                      type: 'skill-locale-challenges',
+                    },
+                  ],
+                },
               }
             },
             {
@@ -581,20 +605,20 @@ describe('Application | Route | Skills', () => {
               id: 'recSkill2',
               attributes: {
                 'pix-id': 'skill2',
-                'clue': 'Un autre indice',
+                clue: 'Un autre indice',
                 'clue-en': 'An other clue',
                 'clue-status': 'Proposé',
                 'created-at': '2025-01-06T13:51:04.381Z',
-                'description': 'deuxième acquis',
+                description: 'deuxième acquis',
                 'description-status': 'Proposé',
-                'i18n': 'Monde',
-                'level': 3,
-                'name': '@skill3',
-                'status': 'en construction',
-                'version': 2,
+                i18n: 'Monde',
+                level: 3,
+                name: '@skill3',
+                status: 'en construction',
+                version: 2,
               },
               relationships: {
-                'challenges': {
+                challenges: {
                   data: [
                     {
                       id: 'challenge3',
@@ -610,7 +634,7 @@ describe('Application | Route | Skills', () => {
                     },
                   ],
                 },
-                'tube': {
+                tube: {
                   data: {
                     id: 'recTube2',
                     type: 'tubes',
@@ -646,7 +670,173 @@ describe('Application | Route | Skills', () => {
                     related: '/api/skills/skill2/localized-challenges-production',
                   },
                 },
+                'locale-challenges': {
+                  data: [
+                    {
+                      id: 'skill2-challenges-fr',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill2-challenges-fr-fr',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill2-challenges-en',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill2-challenges-es',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill2-challenges-nl',
+                      type: 'skill-locale-challenges',
+                    },
+                  ],
+                },
               }
+            },
+          ],
+          included: [
+            {
+              attributes: {
+                locale: 'fr',
+              },
+              id: 'skill1-challenges-fr',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill1/localized-challenges-production?locale=fr',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'fr-fr',
+              },
+              id: 'skill1-challenges-fr-fr',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill1/localized-challenges-production?locale=fr-fr',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'en',
+              },
+              id: 'skill1-challenges-en',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill1/localized-challenges-production?locale=en',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'es',
+              },
+              id: 'skill1-challenges-es',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill1/localized-challenges-production?locale=es',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'nl',
+              },
+              id: 'skill1-challenges-nl',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill1/localized-challenges-production?locale=nl',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'fr',
+              },
+              id: 'skill2-challenges-fr',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill2/localized-challenges-production?locale=fr',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'fr-fr',
+              },
+              id: 'skill2-challenges-fr-fr',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill2/localized-challenges-production?locale=fr-fr',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'en',
+              },
+              id: 'skill2-challenges-en',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill2/localized-challenges-production?locale=en',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'es',
+              },
+              id: 'skill2-challenges-es',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill2/localized-challenges-production?locale=es',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'nl',
+              },
+              id: 'skill2-challenges-nl',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill2/localized-challenges-production?locale=nl',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
             },
           ],
         });
@@ -741,20 +931,20 @@ describe('Application | Route | Skills', () => {
               id: 'recSkill1',
               attributes: {
                 'pix-id': 'skill1',
-                'clue': 'Un indice',
+                clue: 'Un indice',
                 'clue-en': 'A clue',
                 'clue-status': 'Validé',
                 'created-at': '2025-01-06T13:50:47.437Z',
-                'description': 'premier acquis',
+                description: 'premier acquis',
                 'description-status': 'Validé',
-                'i18n': 'France',
-                'level': 4,
-                'name': '@skill4',
-                'status': 'actif',
-                'version': 1,
+                i18n: 'France',
+                level: 4,
+                name: '@skill4',
+                status: 'actif',
+                version: 1,
               },
               relationships: {
-                'challenges': {
+                challenges: {
                   data: [
                     {
                       id: 'challenge1',
@@ -766,7 +956,7 @@ describe('Application | Route | Skills', () => {
                     },
                   ],
                 },
-                'tube': {
+                tube: {
                   data: {
                     id: 'recTube1',
                     type: 'tubes',
@@ -802,6 +992,30 @@ describe('Application | Route | Skills', () => {
                     related: '/api/skills/skill1/localized-challenges-production',
                   },
                 },
+                'locale-challenges': {
+                  data: [
+                    {
+                      id: 'skill1-challenges-fr',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill1-challenges-fr-fr',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill1-challenges-en',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill1-challenges-es',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill1-challenges-nl',
+                      type: 'skill-locale-challenges',
+                    },
+                  ],
+                },
               }
             },
             {
@@ -809,20 +1023,20 @@ describe('Application | Route | Skills', () => {
               id: 'recSkill2',
               attributes: {
                 'pix-id': 'skill2',
-                'clue': 'Un autre indice',
+                clue: 'Un autre indice',
                 'clue-en': 'An other clue',
                 'clue-status': 'Proposé',
                 'created-at': '2025-01-06T13:51:04.381Z',
-                'description': 'deuxième acquis',
+                description: 'deuxième acquis',
                 'description-status': 'Proposé',
-                'i18n': 'Monde',
-                'level': 3,
-                'name': '@skill3',
-                'status': 'en construction',
-                'version': 2,
+                i18n: 'Monde',
+                level: 3,
+                name: '@skill3',
+                status: 'en construction',
+                version: 2,
               },
               relationships: {
-                'challenges': {
+                challenges: {
                   data: [
                     {
                       id: 'challenge3',
@@ -838,7 +1052,7 @@ describe('Application | Route | Skills', () => {
                     },
                   ],
                 },
-                'tube': {
+                tube: {
                   data: {
                     id: 'recTube2',
                     type: 'tubes',
@@ -874,7 +1088,173 @@ describe('Application | Route | Skills', () => {
                     related: '/api/skills/skill2/localized-challenges-production',
                   },
                 },
+                'locale-challenges': {
+                  data: [
+                    {
+                      id: 'skill2-challenges-fr',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill2-challenges-fr-fr',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill2-challenges-en',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill2-challenges-es',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill2-challenges-nl',
+                      type: 'skill-locale-challenges',
+                    },
+                  ],
+                },
               }
+            },
+          ],
+          included: [
+            {
+              attributes: {
+                locale: 'fr',
+              },
+              id: 'skill1-challenges-fr',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill1/localized-challenges-production?locale=fr',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'fr-fr',
+              },
+              id: 'skill1-challenges-fr-fr',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill1/localized-challenges-production?locale=fr-fr',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'en',
+              },
+              id: 'skill1-challenges-en',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill1/localized-challenges-production?locale=en',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'es',
+              },
+              id: 'skill1-challenges-es',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill1/localized-challenges-production?locale=es',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'nl',
+              },
+              id: 'skill1-challenges-nl',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill1/localized-challenges-production?locale=nl',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'fr',
+              },
+              id: 'skill2-challenges-fr',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill2/localized-challenges-production?locale=fr',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'fr-fr',
+              },
+              id: 'skill2-challenges-fr-fr',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill2/localized-challenges-production?locale=fr-fr',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'en',
+              },
+              id: 'skill2-challenges-en',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill2/localized-challenges-production?locale=en',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'es',
+              },
+              id: 'skill2-challenges-es',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill2/localized-challenges-production?locale=es',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'nl',
+              },
+              id: 'skill2-challenges-nl',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill2/localized-challenges-production?locale=nl',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
             },
           ],
         });
@@ -970,20 +1350,20 @@ describe('Application | Route | Skills', () => {
               id: 'recSkill1',
               attributes: {
                 'pix-id': 'skill1',
-                'clue': 'Un indice',
+                clue: 'Un indice',
                 'clue-en': 'A clue',
                 'clue-status': 'Validé',
                 'created-at': '2025-01-06T13:50:47.437Z',
-                'description': 'premier acquis',
+                description: 'premier acquis',
                 'description-status': 'Validé',
-                'i18n': 'France',
-                'level': 3,
-                'name': '@skill3',
-                'status': 'actif',
-                'version': 1,
+                i18n: 'France',
+                level: 3,
+                name: '@skill3',
+                status: 'actif',
+                version: 1,
               },
               relationships: {
-                'challenges': {
+                challenges: {
                   data: [
                     {
                       id: 'challenge1',
@@ -995,7 +1375,7 @@ describe('Application | Route | Skills', () => {
                     },
                   ],
                 },
-                'tube': {
+                tube: {
                   data: {
                     id: 'recTube1',
                     type: 'tubes',
@@ -1031,6 +1411,30 @@ describe('Application | Route | Skills', () => {
                     related: '/api/skills/skill1/localized-challenges-production',
                   },
                 },
+                'locale-challenges': {
+                  data: [
+                    {
+                      id: 'skill1-challenges-fr',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill1-challenges-fr-fr',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill1-challenges-en',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill1-challenges-es',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill1-challenges-nl',
+                      type: 'skill-locale-challenges',
+                    },
+                  ],
+                },
               }
             },
             {
@@ -1038,20 +1442,20 @@ describe('Application | Route | Skills', () => {
               id: 'recSkill2',
               attributes: {
                 'pix-id': 'skill2',
-                'clue': 'Un autre indice',
+                clue: 'Un autre indice',
                 'clue-en': 'An other clue',
                 'clue-status': 'Proposé',
                 'created-at': '2025-01-06T13:51:04.381Z',
-                'description': 'deuxième acquis',
+                description: 'deuxième acquis',
                 'description-status': 'Proposé',
-                'i18n': 'Monde',
-                'level': 4,
-                'name': '@skill4',
-                'status': 'en construction',
-                'version': 2,
+                i18n: 'Monde',
+                level: 4,
+                name: '@skill4',
+                status: 'en construction',
+                version: 2,
               },
               relationships: {
-                'challenges': {
+                challenges: {
                   data: [
                     {
                       id: 'challenge3',
@@ -1067,7 +1471,7 @@ describe('Application | Route | Skills', () => {
                     },
                   ],
                 },
-                'tube': {
+                tube: {
                   data: {
                     id: 'recTube2',
                     type: 'tubes',
@@ -1103,7 +1507,173 @@ describe('Application | Route | Skills', () => {
                     related: '/api/skills/skill2/localized-challenges-production',
                   },
                 },
+                'locale-challenges': {
+                  data: [
+                    {
+                      id: 'skill2-challenges-fr',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill2-challenges-fr-fr',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill2-challenges-en',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill2-challenges-es',
+                      type: 'skill-locale-challenges',
+                    },
+                    {
+                      id: 'skill2-challenges-nl',
+                      type: 'skill-locale-challenges',
+                    },
+                  ],
+                },
               }
+            },
+          ],
+          included: [
+            {
+              attributes: {
+                locale: 'fr',
+              },
+              id: 'skill1-challenges-fr',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill1/localized-challenges-production?locale=fr',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'fr-fr',
+              },
+              id: 'skill1-challenges-fr-fr',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill1/localized-challenges-production?locale=fr-fr',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'en',
+              },
+              id: 'skill1-challenges-en',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill1/localized-challenges-production?locale=en',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'es',
+              },
+              id: 'skill1-challenges-es',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill1/localized-challenges-production?locale=es',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'nl',
+              },
+              id: 'skill1-challenges-nl',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill1/localized-challenges-production?locale=nl',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'fr',
+              },
+              id: 'skill2-challenges-fr',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill2/localized-challenges-production?locale=fr',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'fr-fr',
+              },
+              id: 'skill2-challenges-fr-fr',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill2/localized-challenges-production?locale=fr-fr',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'en',
+              },
+              id: 'skill2-challenges-en',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill2/localized-challenges-production?locale=en',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'es',
+              },
+              id: 'skill2-challenges-es',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill2/localized-challenges-production?locale=es',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
+            },
+            {
+              attributes: {
+                locale: 'nl',
+              },
+              id: 'skill2-challenges-nl',
+              relationships: {
+                'localized-challenges-production': {
+                  links: {
+                    related: '/api/skills/skill2/localized-challenges-production?locale=nl',
+                  },
+                },
+              },
+              type: 'skill-locale-challenges',
             },
           ],
         });
@@ -1166,75 +1736,170 @@ describe('Application | Route | Skills', () => {
       expect(response.statusCode).toBe(200);
 
       expect(response.result).toEqual({
-        data:
-          {
-            type: 'skills',
-            id: 'recSkill1',
-            attributes: {
-              'pix-id': 'skill1',
-              'clue': 'Un indice',
-              'clue-en': 'A clue',
-              'clue-status': 'Validé',
-              'created-at': '2025-01-06T13:50:47.437Z',
-              'description': 'premier acquis',
-              'description-status': 'Validé',
-              'i18n': 'France',
-              'level': 4,
-              'name': '@skill4',
-              'status': 'actif',
-              'version': 1,
+        data: {
+          type: 'skills',
+          id: 'recSkill1',
+          attributes: {
+            'pix-id': 'skill1',
+            clue: 'Un indice',
+            'clue-en': 'A clue',
+            'clue-status': 'Validé',
+            'created-at': '2025-01-06T13:50:47.437Z',
+            description: 'premier acquis',
+            'description-status': 'Validé',
+            i18n: 'France',
+            level: 4,
+            name: '@skill4',
+            status: 'actif',
+            version: 1,
+          },
+          relationships: {
+            challenges: {
+              data: [
+                {
+                  id: 'challenge1',
+                  type: 'challenges',
+                },
+                {
+                  id: 'challenge2',
+                  type: 'challenges',
+                },
+              ],
             },
+            tube: {
+              data: {
+                id: 'recTube1',
+                type: 'tubes',
+              },
+            },
+            'tuto-more': {
+              data: [
+                {
+                  id: 'recTuto2',
+                  type: 'tutorials',
+                },
+                {
+                  id: 'recTuto3',
+                  type: 'tutorials',
+                },
+              ],
+            },
+            'tuto-solution': {
+              data: [
+                {
+                  id: 'recTuto1',
+                  type: 'tutorials',
+                },
+              ],
+            },
+            'challenges-production': {
+              links: {
+                related: '/api/skills/skill1/challenges-production',
+              },
+            },
+            'localized-challenges-production': {
+              links: {
+                related: '/api/skills/skill1/localized-challenges-production',
+              },
+            },
+            'locale-challenges': {
+              data: [
+                {
+                  id: 'skill1-challenges-fr',
+                  type: 'skill-locale-challenges',
+                },
+                {
+                  id: 'skill1-challenges-fr-fr',
+                  type: 'skill-locale-challenges',
+                },
+                {
+                  id: 'skill1-challenges-en',
+                  type: 'skill-locale-challenges',
+                },
+                {
+                  id: 'skill1-challenges-es',
+                  type: 'skill-locale-challenges',
+                },
+                {
+                  id: 'skill1-challenges-nl',
+                  type: 'skill-locale-challenges',
+                },
+              ],
+            },
+          },
+        },
+        included: [
+          {
+            attributes: {
+              locale: 'fr',
+            },
+            id: 'skill1-challenges-fr',
             relationships: {
-              'challenges': {
-                data: [
-                  {
-                    id: 'challenge1',
-                    type: 'challenges',
-                  },
-                  {
-                    id: 'challenge2',
-                    type: 'challenges',
-                  },
-                ],
-              },
-              'tube': {
-                data: {
-                  id: 'recTube1',
-                  type: 'tubes',
-                },
-              },
-              'tuto-more': {
-                data: [
-                  {
-                    id: 'recTuto2',
-                    type: 'tutorials',
-                  },
-                  {
-                    id: 'recTuto3',
-                    type: 'tutorials',
-                  },
-                ],
-              },
-              'tuto-solution': {
-                data: [
-                  {
-                    id: 'recTuto1',
-                    type: 'tutorials',
-                  },
-                ],
-              },
-              'challenges-production': {
-                links: {
-                  related: '/api/skills/skill1/challenges-production',
-                },
-              },
               'localized-challenges-production': {
                 links: {
-                  related: '/api/skills/skill1/localized-challenges-production',
+                  related: '/api/skills/skill1/localized-challenges-production?locale=fr',
                 },
               },
-            }
+            },
+            type: 'skill-locale-challenges',
           },
+          {
+            attributes: {
+              locale: 'fr-fr',
+            },
+            id: 'skill1-challenges-fr-fr',
+            relationships: {
+              'localized-challenges-production': {
+                links: {
+                  related: '/api/skills/skill1/localized-challenges-production?locale=fr-fr',
+                },
+              },
+            },
+            type: 'skill-locale-challenges',
+          },
+          {
+            attributes: {
+              locale: 'en',
+            },
+            id: 'skill1-challenges-en',
+            relationships: {
+              'localized-challenges-production': {
+                links: {
+                  related: '/api/skills/skill1/localized-challenges-production?locale=en',
+                },
+              },
+            },
+            type: 'skill-locale-challenges',
+          },
+          {
+            attributes: {
+              locale: 'es',
+            },
+            id: 'skill1-challenges-es',
+            relationships: {
+              'localized-challenges-production': {
+                links: {
+                  related: '/api/skills/skill1/localized-challenges-production?locale=es',
+                },
+              },
+            },
+            type: 'skill-locale-challenges',
+          },
+          {
+            attributes: {
+              locale: 'nl',
+            },
+            id: 'skill1-challenges-nl',
+            relationships: {
+              'localized-challenges-production': {
+                links: {
+                  related: '/api/skills/skill1/localized-challenges-production?locale=nl',
+                },
+              },
+            },
+            type: 'skill-locale-challenges',
+          },
+        ],
       });
 
       expect(airtableSkillScope.isDone()).toBe(true);
@@ -1321,15 +1986,15 @@ describe('Application | Route | Skills', () => {
             fields: {
               'id persistant': createdAirtableSkill.fields['id persistant'],
               'Statut de l\'indice': createdAirtableSkill.fields['Statut de l\'indice'],
-              'Comprendre': createdAirtableSkill.fields['Comprendre'],
+              Comprendre: createdAirtableSkill.fields['Comprendre'],
               'En savoir plus': createdAirtableSkill.fields['En savoir plus'],
-              'Status': createdAirtableSkill.fields['Status'],
-              'Tube': createdAirtableSkill.fields['Tube'],
-              'Description': createdAirtableSkill.fields['Description'],
+              Status: createdAirtableSkill.fields['Status'],
+              Tube: createdAirtableSkill.fields['Tube'],
+              Description: createdAirtableSkill.fields['Description'],
               'Statut de la description': createdAirtableSkill.fields['Statut de la description'],
-              'Level': createdAirtableSkill.fields['Level'],
-              'Internationalisation': createdAirtableSkill.fields['Internationalisation'],
-              'Version': createdAirtableSkill.fields['Version'],
+              Level: createdAirtableSkill.fields['Level'],
+              Internationalisation: createdAirtableSkill.fields['Internationalisation'],
+              Version: createdAirtableSkill.fields['Version'],
             }
           }],
         })
@@ -1342,7 +2007,7 @@ describe('Application | Route | Skills', () => {
       nock('https://api.test.pix.fr')
         .post('/api/token', { username: 'adminUser', password: '123', grant_type: 'password' })
         .matchHeader('Content-Type', 'application/x-www-form-urlencoded')
-        .reply(200, { 'access_token': pixApiToken });
+        .reply(200, { access_token: pixApiToken });
       pixApiCacheScope = nock('https://api.test.pix.fr')
         .patch('/api/cache/skills/nouvelAcquis', {
           id: createdAirtableSkill.fields['id persistant'],
@@ -1381,19 +2046,19 @@ describe('Application | Route | Skills', () => {
           data: {
             type: 'skills',
             attributes: {
-              'level': dataToPost.level,
-              'clue': dataToPost.hint,
+              level: dataToPost.level,
+              clue: dataToPost.hint,
               'clue-en': dataToPost.hintEn,
               'clue-status': dataToPost.hintStatus,
-              'description': dataToPost.description,
+              description: dataToPost.description,
               'description-status': dataToPost.descriptionStatus,
-              'i18n': dataToPost.internationalisation,
-              'name': '@tube1',
-              'status': 'en construction',
-              'version': 2
+              i18n: dataToPost.internationalisation,
+              name: '@tube1',
+              status: 'en construction',
+              version: 2
             },
             relationships: {
-              'tube': {
+              tube: {
                 data: {
                   type: 'tubes',
                   id: dataToPost.tubeAirtableId,
@@ -1489,8 +2154,104 @@ describe('Application | Route | Skills', () => {
                 related: '/api/skills/nouvelAcquis/localized-challenges-production',
               },
             },
+            'locale-challenges': {
+              data: [
+                {
+                  id: 'nouvelAcquis-challenges-fr',
+                  type: 'skill-locale-challenges',
+                },
+                {
+                  id: 'nouvelAcquis-challenges-fr-fr',
+                  type: 'skill-locale-challenges',
+                },
+                {
+                  id: 'nouvelAcquis-challenges-en',
+                  type: 'skill-locale-challenges',
+                },
+                {
+                  id: 'nouvelAcquis-challenges-es',
+                  type: 'skill-locale-challenges',
+                },
+                {
+                  id: 'nouvelAcquis-challenges-nl',
+                  type: 'skill-locale-challenges',
+                },
+              ],
+            },
           }
-        }
+        },
+        included: [
+          {
+            attributes: {
+              locale: 'fr',
+            },
+            id: 'nouvelAcquis-challenges-fr',
+            relationships: {
+              'localized-challenges-production': {
+                links: {
+                  related: '/api/skills/nouvelAcquis/localized-challenges-production?locale=fr',
+                },
+              },
+            },
+            type: 'skill-locale-challenges',
+          },
+          {
+            attributes: {
+              locale: 'fr-fr',
+            },
+            id: 'nouvelAcquis-challenges-fr-fr',
+            relationships: {
+              'localized-challenges-production': {
+                links: {
+                  related: '/api/skills/nouvelAcquis/localized-challenges-production?locale=fr-fr',
+                },
+              },
+            },
+            type: 'skill-locale-challenges',
+          },
+          {
+            attributes: {
+              locale: 'en',
+            },
+            id: 'nouvelAcquis-challenges-en',
+            relationships: {
+              'localized-challenges-production': {
+                links: {
+                  related: '/api/skills/nouvelAcquis/localized-challenges-production?locale=en',
+                },
+              },
+            },
+            type: 'skill-locale-challenges',
+          },
+          {
+            attributes: {
+              locale: 'es',
+            },
+            id: 'nouvelAcquis-challenges-es',
+            relationships: {
+              'localized-challenges-production': {
+                links: {
+                  related: '/api/skills/nouvelAcquis/localized-challenges-production?locale=es',
+                },
+              },
+            },
+            type: 'skill-locale-challenges',
+          },
+          {
+            attributes: {
+              locale: 'nl',
+            },
+            id: 'nouvelAcquis-challenges-nl',
+            relationships: {
+              'localized-challenges-production': {
+                links: {
+                  related: '/api/skills/nouvelAcquis/localized-challenges-production?locale=nl',
+                },
+              },
+            },
+            type: 'skill-locale-challenges',
+          },
+        ],
       });
 
       await expect(knex.select('key', 'locale', 'value').from('translations').orderBy(['key', 'locale'])).resolves.toStrictEqual([
@@ -1508,13 +2269,13 @@ describe('Application | Route | Skills', () => {
 
     beforeEach(async function() {
       const skillAttributes = {
-        'description': 'une nouvelle description',
+        description: 'une nouvelle description',
         'description-status': Skill.DESCRIPTION_STATUSES.A_RETRAVAILLER,
-        'clue': 'AAA',
+        clue: 'AAA',
         'clue-en': 'BBB',
         'clue-status': Skill.HINT_STATUSES.A_RETRAVAILLER,
-        'i18n': Skill.INTERNATIONALISATIONS.FRANCE,
-        'status': Skill.STATUSES.ACTIF,
+        i18n: Skill.INTERNATIONALISATIONS.FRANCE,
+        status: Skill.STATUSES.ACTIF,
       };
 
       skillDataObject = domainBuilder.buildSkillDatasourceObject({
@@ -1611,15 +2372,15 @@ describe('Application | Route | Skills', () => {
             fields: {
               'id persistant': skillDataObject.id,
               'Statut de l\'indice': skillPayload.data.attributes['clue-status'],
-              'Comprendre': ['tutorialAirtableId'],
+              Comprendre: ['tutorialAirtableId'],
               'En savoir plus': ['tutorialLMAirtableId', 'tutorialLMNewAirtableId'],
-              'Status': skillPayload.data.attributes.status,
-              'Tube': [skillDataObject.tubeAirtableId],
-              'Description': skillPayload.data.attributes.description,
+              Status: skillPayload.data.attributes.status,
+              Tube: [skillDataObject.tubeAirtableId],
+              Description: skillPayload.data.attributes.description,
               'Statut de la description': skillPayload.data.attributes['description-status'],
-              'Level': skillDataObject.level,
-              'Internationalisation': skillPayload.data.attributes.i18n,
-              'Version': skillDataObject.version,
+              Level: skillDataObject.level,
+              Internationalisation: skillPayload.data.attributes.i18n,
+              Version: skillDataObject.version,
             },
             id: skillDataObject.airtableId,
           }],
@@ -1631,7 +2392,7 @@ describe('Application | Route | Skills', () => {
       nock('https://api.test.pix.fr')
         .post('/api/token', { username: 'adminUser', password: '123', grant_type: 'password' })
         .matchHeader('Content-Type', 'application/x-www-form-urlencoded')
-        .reply(200, { 'access_token': pixApiToken });
+        .reply(200, { access_token: pixApiToken });
 
       const pixApiCacheScope = nock('https://api.test.pix.fr')
         .patch('/api/cache/skills/skillIdPersistant', {
@@ -1887,7 +2648,7 @@ describe('Application | Route | Skills', () => {
       createdAttachmentFields = {
         ...createdAttachmentFields,
         challengeId: ['recChallengeProtoCloned'],
-        'localizedChallengeId': 'clonedChallengeId'
+        localizedChallengeId: 'clonedChallengeId'
       };
       const skillForPixApi =  {
         id: createdAirtableSkill.fields['id persistant'],
@@ -2002,15 +2763,15 @@ describe('Application | Route | Skills', () => {
             fields: {
               'id persistant': createdAirtableSkill.fields['id persistant'],
               'Statut de l\'indice': createdAirtableSkill.fields['Statut de l\'indice'],
-              'Comprendre': createdAirtableSkill.fields['Comprendre'],
+              Comprendre: createdAirtableSkill.fields['Comprendre'],
               'En savoir plus': createdAirtableSkill.fields['En savoir plus'],
-              'Status': createdAirtableSkill.fields['Status'],
-              'Tube': createdAirtableSkill.fields['Tube'],
-              'Description': createdAirtableSkill.fields['Description'],
+              Status: createdAirtableSkill.fields['Status'],
+              Tube: createdAirtableSkill.fields['Tube'],
+              Description: createdAirtableSkill.fields['Description'],
               'Statut de la description': createdAirtableSkill.fields['Statut de la description'],
-              'Level': createdAirtableSkill.fields['Level'],
-              'Internationalisation': createdAirtableSkill.fields['Internationalisation'],
-              'Version': createdAirtableSkill.fields['Version'],
+              Level: createdAirtableSkill.fields['Level'],
+              Internationalisation: createdAirtableSkill.fields['Internationalisation'],
+              Version: createdAirtableSkill.fields['Version'],
             }
           }],
         })
@@ -2094,7 +2855,7 @@ describe('Application | Route | Skills', () => {
       nock('https://api.test.pix.fr')
         .post('/api/token', { username: 'adminUser', password: '123', grant_type: 'password' })
         .matchHeader('Content-Type', 'application/x-www-form-urlencoded')
-        .reply(200, { 'access_token': pixApiToken });
+        .reply(200, { access_token: pixApiToken });
 
       pixApiCacheSkillUpdateScope = nock('https://api.test.pix.fr')
         .patch('/api/cache/skills/clonedAcquisId', skillForPixApi)
@@ -2129,9 +2890,9 @@ describe('Application | Route | Skills', () => {
           data: {
             type: 'skills',
             attributes: {
-              'level': dataToPost.level,
-              'tubeDestinationId': dataToPost.tubeDestinationId,
-              'skillIdToClone': dataToPost.skillIdToClone,
+              level: dataToPost.level,
+              tubeDestinationId: dataToPost.tubeDestinationId,
+              skillIdToClone: dataToPost.skillIdToClone,
             },
           },
         },
