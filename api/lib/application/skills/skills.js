@@ -63,8 +63,10 @@ export async function getProductionChallenges(request, h) {
 
 export async function getProductionLocalizedChallenges(request, h) {
   const skillId = request.params.skillId;
+  const locale = request.query.locale;
   const localizedChallenges = await getSkillLocalizedChallengesProduction({
     skillId,
+    locale,
     dependencies: {
       challengeRepository,
       logger,

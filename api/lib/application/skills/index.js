@@ -48,6 +48,9 @@ export async function register(server) {
       path: '/api/skills/{skillId}/localized-challenges-production',
       config: {
         validate: {
+          query: Joi.object({
+            locale: Joi.string().min(2).max(5)
+          }),
           params: Joi.object({
             skillId: Types.skillId().required(),
           }),

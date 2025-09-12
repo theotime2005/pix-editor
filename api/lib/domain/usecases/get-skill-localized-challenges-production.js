@@ -2,6 +2,7 @@ import { LocalizedChallenge } from '../readmodels/index.js';
 
 export async function getSkillLocalizedChallengesProduction({
   skillId,
+  locale,
   dependencies: {
     challengeRepository,
     logger,
@@ -17,15 +18,15 @@ export async function getSkillLocalizedChallengesProduction({
     .filter((challenge) => challenge.version === validatedPrototype.version)
     .sort(byAlternativeVersion);
 
-  const localizedChallengesProduction = [];
-  for (const productionChallenge of productionChallenges) {
-    const localizedChallengesProductionForChallenge = [];
-    for (const localizedChallenge of productionChallenge.localizedChallenges) {
-      localizedChallengesProductionForChallenge.push(LocalizedChallenge.buildFromChallengeAndLocale(productionChallenge, localizedChallenge.locale));
+  return productionChallenges.flatMap((productionChallenge) => {
+    let { localizedChallenges } = productionChallenge;
+    if (locale) {
+      localizedChallenges = localizedChallenges.filter((localizedChallenge) => localizedChallenge.locale === locale);
     }
-    localizedChallengesProduction.push(...localizedChallengesProductionForChallenge.toSorted(byLocale));
-  }
-  return localizedChallengesProduction;
+    return localizedChallenges
+      .map((localizedChallenge) => LocalizedChallenge.buildFromChallengeAndLocale(productionChallenge, localizedChallenge.locale))
+      .sort(byLocale);
+  });
 }
 
 function byLocale(localizedA, localizedB) {
