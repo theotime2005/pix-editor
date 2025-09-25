@@ -1,5 +1,5 @@
-import * as config from '../../config.js';
-import { child } from '../logger.js';
+import * as config from '../../../config.js';
+import { child } from '../../logger.js';
 
 const logger = child('airtable:migration', { event: 'migration-from-airtable' });
 

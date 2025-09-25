@@ -1,7 +1,7 @@
 import { Framework } from '../../domain/models/index.js';
 import { frameworkDatasource } from '../datasources/airtable/index.js';
 import { knex } from '../../../db/knex-database-connection.js';
-import { areArrayEquals, compareDtosLists } from './migration-from-airtable.js';
+import { areArrayEquals, compareDtosLists } from './migration-from-airtable/comparison.js';
 
 const TABLE_NAME = 'frameworks';
 

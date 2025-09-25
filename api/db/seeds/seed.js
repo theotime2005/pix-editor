@@ -20,6 +20,9 @@ import { translationsBuilder } from './data/translations.js';
 import { buildMissions } from './data/missions.js';
 import { buildTags } from './data/tags.js';
 import { buildTutorials } from './data/tutorials.js';
+import { copyFrameworksFromAirtableToPg } from '../../lib/infrastructure/repositories/migration-from-airtable/copy-frameworks-from-airtable-to-pg.js';
+import { copyAreasFromAirtableToPg } from '../../lib/infrastructure/repositories/migration-from-airtable/copy-areas-from-airtable-to-pg.js';
+import { copyCompetencesFromAirtableToPg } from '../../lib/infrastructure/repositories/migration-from-airtable/copy-competences-from-airtable-to-pg.js';
 
 export async function seed(knex) {
   const airtableClient = new Airtable({ apiKey: airtable.apiKey }).base(airtable.base);
@@ -68,6 +71,10 @@ export async function seed(knex) {
     const tagItems = await buildTags({ airtableClient, logger });
     await buildTutorials({ airtableClient, logger, locales: learningContentConfig.locales, tagItems });
   } else {
+    await copyFrameworksFromAirtableToPg({ knex, logger });
+    await copyAreasFromAirtableToPg({ knex, logger });
+    await copyCompetencesFromAirtableToPg({ knex,logger });
+
     const translations = await translationsBuilder(databaseBuilder);
     await localizedChallengesBuilder(databaseBuilder, translations);
     await localizedChallengesAttachmentsBuilder(databaseBuilder);
